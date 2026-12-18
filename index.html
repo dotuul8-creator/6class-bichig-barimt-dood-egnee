@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гарын доод эгнээ</title>
+<meta name="claude:search" content="Interactive grade 6 typing lessons on the bottom row of the Mongolian Cyrillic keyboard (я ч ё с м и т ь в ю), in a dark neon computer-lab style. Students sign in with class, name and a PIN, flip through lesson slides, do matching, ordering and yes/no tasks, practise textbook typing drills with colour-coded fingers, play a finger quiz and a falling-letters game, and take a one-minute test, earning stars, levels and badges. The teacher sees each class's progress, accuracy, speed and most-missed letters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#030814;--card:rgba(12,26,56,.7);--card2:rgba(17,36,74,.85);--ink:#e6f1ff;--mut:#8aa4c8;--line:rgba(96,165,250,.22);--soft:rgba(56,189,248,.08);
+--p:#38bdf8;--p2:#818cf8;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--ac:var(--p);
+--LP:#fb7185;--LR:#fbbf24;--LM:#2dd4bf;--LI:#38bdf8;--RI:#a78bfa;--RM:#2dd4bf;--RR:#fbbf24;--RP:#fb7185;--LT:#94a3b8;--RT:#94a3b8;
+--fh:"Exo 2",Nunito,system-ui,sans-serif;--sh:0 10px 40px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;margin:0 0 .45em}
+h1{font-size:clamp(32px,5vw,56px);font-weight:800}h2{font-size:clamp(22px,2.8vw,30px)}h3{font-size:19px}
+p{margin:.3em 0 .8em}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--p)}
+:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.glow{background:linear-gradient(100deg,#e0f2fe 10%,#7dd3fc 45%,#818cf8 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(56,189,248,.45))}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+/* bg */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(1100px 650px at 85% -10%,#0b2a5a 0,transparent 60%),radial-gradient(900px 600px at -10% 35%,#0a1d45 0,transparent 60%),var(--bg)}
+.bgfx i{position:absolute;inset:-50%;background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:44px 44px;transform:perspective(700px) rotateX(58deg) translateY(10%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0,transparent 65%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0,transparent 65%);animation:gm 18s linear infinite}
+@keyframes gm{to{background-position:0 44px}}
+/* top */
+#top{position:sticky;top:0;z-index:30;background:rgba(3,8,20,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 8px 30px -20px rgba(56,189,248,.6)}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 18px var(--fh);margin-inline-end:auto}
+.logo .mk{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 0 22px rgba(56,189,248,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.logo small{display:block;font:700 12px Nunito,sans-serif;color:var(--mut)}
+#nav{display:flex;gap:4px;flex-wrap:wrap}
+#nav a{padding:9px 14px;border-radius:12px;text-decoration:none;color:var(--mut);font-weight:800;font-size:15px}
+#nav a:hover{background:var(--soft);color:var(--ink)}
+#nav a.on{color:#e0f2fe;background:rgba(56,189,248,.14);box-shadow:inset 0 0 0 1px rgba(56,189,248,.45),0 0 18px -4px rgba(56,189,248,.7)}
+.who{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 4px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:14px}
+.who:empty{display:none}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#041026;font-weight:900;background:linear-gradient(135deg,#7dd3fc,#818cf8);box-shadow:0 0 12px rgba(56,189,248,.6)}
+.who .xp{color:#7dd3fc;font-weight:900;text-shadow:0 0 10px rgba(56,189,248,.7)}
+.who button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 10px;cursor:pointer;font-size:13px;font-weight:800;min-height:32px}
+.sync{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.sync.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+main{padding:22px 0 50px}
+/* cards & buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(16px,2.4vw,26px)}
+.btn{--ac2:color-mix(in srgb,var(--ac) 70%,#6366f1);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#031022;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 60%,transparent),0 0 24px -4px color-mix(in srgb,var(--ac) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:translateY(2px)}
+.btn.ghost{background:rgba(56,189,248,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.inp{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(3,10,28,.7);font-size:16px}
+.inp:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 3px rgba(56,189,248,.22),0 0 20px -4px var(--p)}
+label.lb{display:block;font-weight:800;font-size:14px;margin:12px 0 6px;color:#bae6fd}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3)}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:900;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.back{font-weight:800;text-decoration:none;color:var(--mut)}.back:hover{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center;padding:clamp(10px,3vw,40px) 0 26px}
+.hero .lead{font-size:18px;color:var(--mut);max-width:56ch}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.viz{position:relative;padding:18px;border-radius:26px;background:linear-gradient(160deg,rgba(14,40,90,.7),rgba(4,12,32,.8));border:1px solid rgba(56,189,248,.35);box-shadow:0 0 60px -18px #38bdf8}
+.viz .fl{position:absolute;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:rgba(10,24,54,.9);border:1px solid rgba(56,189,248,.45);box-shadow:0 0 22px -4px rgba(56,189,248,.8);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:800 28px var(--fh);line-height:1.1;color:#e0f2fe;text-shadow:0 0 14px rgba(56,189,248,.6)}
+.stat span{font-size:13px;color:var(--mut);font-weight:700}
+.lvl{height:10px;background:rgba(125,211,252,.12);border-radius:99px;overflow:hidden;margin-top:14px}
+.lvl i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);box-shadow:0 0 12px #38bdf8;border-radius:99px}
+/* tiles */
+.sec{margin:28px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.tile{--ac:var(--p);position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:linear-gradient(160deg,rgba(18,40,84,.75),rgba(8,18,42,.75));border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 70%,transparent);box-shadow:0 18px 50px -18px var(--ac)}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 14px var(--ac)}
+.tile .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 18px -6px var(--ac)}
+.tile .num{font-weight:900;font-size:12.5px;color:var(--ac);letter-spacing:.06em;text-transform:uppercase}
+.tile h3{margin:0}
+.tile .ring{position:absolute;right:14px;top:16px}
+.tile.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.stars{color:rgba(125,211,252,.25);letter-spacing:2px;font-size:20px}.stars .on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.8)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.badge{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center;font-weight:800;font-size:14px;opacity:.5;filter:grayscale(1)}
+.badge .bi{font-size:34px;display:block}
+.badge.got{opacity:1;filter:none;border-color:rgba(251,191,36,.6);box-shadow:0 0 24px -8px #fbbf24}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+/* keyboard */
+.kb{display:flex;flex-direction:column;gap:5px;background:rgba(2,8,22,.75);padding:10px;border-radius:18px;border:1px solid var(--line);user-select:none}
+.kr{display:flex;gap:5px}
+.key{flex:1 1 0;height:clamp(30px,5.2vw,50px);border-radius:9px;background:#0b1a3a;color:#e0f2fe;display:grid;place-items:center;font-weight:900;font-size:clamp(12px,1.9vw,19px);border:1px solid rgba(96,165,250,.18);border-bottom:4px solid var(--fc,rgba(96,165,250,.25));position:relative;cursor:pointer;padding:0}
+.key.fn{font-size:clamp(9px,1.2vw,12px);color:var(--mut);cursor:default}
+.key.dim{opacity:.4}
+.key.bump::after{content:"";position:absolute;bottom:5px;width:30%;height:2px;background:currentColor;border-radius:2px;opacity:.6}
+.key.row3{background:#10254f;box-shadow:inset 0 0 12px -4px var(--fc)}
+.key.next{background:var(--fc);color:#031022;transform:translateY(-2px);box-shadow:0 0 22px var(--fc)}
+.key.hit{background:var(--ok);color:#031022}.key.miss{background:var(--bad);color:#031022}
+.key.seen{outline:2px solid var(--ok);outline-offset:1px}
+/* hands */
+.hands{width:100%;max-width:620px;display:block;margin:10px auto 0;overflow:visible}
+.hands .f{transition:opacity .15s,transform .15s;transform-box:fill-box;transform-origin:50% 100%}
+.hands .f .b{fill:var(--fc);stroke:rgba(255,255,255,.25);stroke-width:1.5}
+.hands .f .n{fill:#fff;opacity:.4}
+.hands .f text{fill:#031022;font-weight:900;font-family:Nunito,sans-serif;pointer-events:none}
+.hands.act .f:not(.on){opacity:.3}
+.hands .f.on{transform:translateY(-8px);filter:drop-shadow(0 0 12px var(--fc))}
+.hands .f.on .b{stroke:#fff;stroke-width:3.5}
+.hands .palm{fill:rgba(56,189,248,.1);stroke:rgba(125,211,252,.45);stroke-width:1.5}
+.hands .pl{fill:#7dd3fc;font-weight:800;font-family:Nunito,sans-serif}
+.hands.pick .f{cursor:pointer}.hands.pick .f:hover .b{stroke:#fff;stroke-width:3}
+/* trainer */
+.tr-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:900}
+.pill small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+.text{font-size:clamp(20px,3vw,29px);line-height:1.75;background:rgba(2,8,22,.75);border:1px solid rgba(56,189,248,.35);box-shadow:0 0 30px -16px #38bdf8;border-radius:20px;padding:16px 20px;margin-bottom:12px;color:#9fb6d8}
+.text span{border-radius:5px;padding:0 1px}
+.text .d{color:var(--ok)}
+.text .e{color:var(--bad);background:rgba(251,113,133,.15)}
+.text .c{background:#fbbf24;color:#031022;box-shadow:0 0 16px #fbbf24}
+.prog{height:8px;background:rgba(125,211,252,.12);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#818cf8);box-shadow:0 0 12px #38bdf8;transition:width .2s}
+.hint{text-align:center;font-weight:800;margin:10px 0;min-height:26px}
+.shake{animation:sh .25s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* slides */
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:clamp(18px,3vw,32px);border-radius:22px;background:linear-gradient(160deg,rgba(14,40,90,.75),rgba(4,12,32,.85));border:1px solid rgba(56,189,248,.35)}
+@media(max-width:800px){.slide{grid-template-columns:minmax(0,1fr)}}
+.slide li{margin-bottom:6px}
+.dots{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(125,211,252,.25)}
+.dots i.on{background:#38bdf8;box-shadow:0 0 10px #38bdf8;width:26px;border-radius:99px}
+.lchips{display:flex;gap:8px;flex-wrap:wrap}
+.lchip{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:800 24px var(--fh);background:var(--fc);color:#031022;box-shadow:0 0 16px -4px var(--fc)}
+/* tasks */
+.chip{min-height:48px;min-width:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0b1a3a;font:800 22px var(--fh);cursor:pointer;color:#e0f2fe}
+.chip.sel{border-color:#fbbf24;box-shadow:0 0 0 2px #fbbf24,0 0 18px #fbbf24}
+.chip.gone{visibility:hidden}
+.buckets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:640px){.buckets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bucket{min-height:96px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--fc) 60%,transparent);background:color-mix(in srgb,var(--fc) 8%,transparent);padding:10px;cursor:pointer;text-align:start;display:flex;flex-direction:column;gap:6px}
+.bucket b{color:var(--fc);font-size:14px}
+.bucket .in{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .in span{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:800 18px var(--fh);background:var(--fc);color:#031022}
+.bucket.bad{animation:sh .25s;border-color:var(--bad)}
+.slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:16px 0}
+.slot{aspect-ratio:1;border-radius:10px;background:#0b1a3a;border:1px solid var(--line);border-bottom:4px solid var(--fc);display:grid;place-items:center;font:800 clamp(14px,3vw,26px) var(--fh)}
+.slot.f{background:var(--fc);color:#031022;box-shadow:0 0 14px -2px var(--fc)}
+.slot.cur{outline:2px solid #fbbf24;outline-offset:2px}
+.yn{font-size:clamp(19px,2.6vw,24px);font-weight:800;min-height:3.2em;display:grid;place-items:center;text-align:center;padding:10px}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.fb.ok{background:rgba(52,211,153,.12);border:1px solid var(--ok)}.fb.no{background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+/* rain */
+.field{position:relative;height:320px;background:linear-gradient(rgba(14,40,90,.6),rgba(2,8,22,.9));border-radius:20px;overflow:hidden;border:1px solid rgba(56,189,248,.35);box-shadow:0 0 30px -14px #38bdf8}
+.drop{position:absolute;top:0;width:52px;height:52px;margin-left:-26px;border-radius:16px;display:grid;place-items:center;font:800 26px var(--fh);color:#031022;background:var(--fc);box-shadow:0 0 18px var(--fc)}
+.drop.pop{transform:scale(1.5)!important;opacity:0;transition:.2s}
+.ground{position:absolute;bottom:0;left:0;right:0;height:6px;background:var(--bad);box-shadow:0 0 16px var(--bad)}
+.big{font:800 96px var(--fh);line-height:1;width:140px;height:140px;margin:0 auto;border-radius:30px;display:grid;place-items:center;background:#fbbf24;color:#031022;box-shadow:0 0 40px -6px #fbbf24}
+/* teacher */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.cchip{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:800;cursor:pointer}
+.cchip.on{background:rgba(56,189,248,.18);border-color:var(--p);box-shadow:0 0 16px -4px var(--p)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;color:var(--mut)}
+.kpi b{display:block;font:800 34px var(--fh);color:#e0f2fe;line-height:1.15}
+.kpi.hl{border-color:var(--p);box-shadow:0 0 28px -10px var(--p)}.kpi.hl b{color:#7dd3fc;text-shadow:0 0 16px #38bdf8}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.heat div{border-radius:12px;text-align:center;padding:8px 2px;font:800 20px var(--fh)}
+.heat small{display:block;font:700 12px Nunito,sans-serif}
+.minis{display:flex;gap:3px;flex-wrap:wrap}
+.minis i{width:11px;height:11px;border-radius:3px;background:rgba(125,211,252,.15)}
+.minis i.s1,.minis i.s2{background:#fbbf24}.minis i.s3{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.bars div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bars .t{height:12px;background:rgba(125,211,252,.12);border-radius:99px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);border-radius:99px}
+.fmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.fmap>div{border-left:5px solid var(--fc);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:800}
+.note{font-size:13px;color:var(--mut)}
+/* modal / toast / confetti */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(1,4,12,.7);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mb{background:linear-gradient(160deg,#0c2350,#050b1c);border:1px solid rgba(56,189,248,.6);border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 0 60px -14px #38bdf8;text-align:center}
+.mb .stars{font-size:46px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;z-index:90;padding:12px 18px;border-radius:14px;background:#0b1a3a;border:1px solid rgba(56,189,248,.6);font-weight:800;box-shadow:0 0 30px -8px #38bdf8;transition:.25s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cf{position:fixed;top:-12px;width:8px;height:14px;z-index:95;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{padding:26px 0 36px;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="bgfx"><i></i></div>
+<header id="top"><div class="wrap">
+  <a class="logo" href="#home"><span class="mk">⌨️</span><span>Гарын доод эгнээ<small>МТ · 6-р анги · Бүлэг II</small></span></a>
+  <nav id="nav"><a href="#home" data-r="home">Нүүр</a><a href="#lesson" data-r="lesson">Хичээл</a><a href="#test" data-r="test">Шалгалт</a><a href="#teacher" data-r="teacher" id="tlink" hidden>Багш</a></nav>
+  <div class="who" id="who"></div>
+</div></header>
+<main class="wrap" id="app"><p class="mut">Ачаалж байна…</p></main>
+<footer>Сурах бичиг: Мэдээллийн технологи, 6-р анги · Бичвэр мэдээлэл боловсруулах технологи · Дасгал 12–14</footer>
+<div class="modal" id="modal" hidden><div class="mb" id="mbody"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ================= data ================= */
+const FN={LP:'Зүүн гарын чигчий',LR:'Зүүн гарын ядам',LM:'Зүүн гарын дунд',LI:'Зүүн гарын долоовор',LT:'Эрхий',RT:'Эрхий',RI:'Баруун гарын долоовор',RM:'Баруун гарын дунд',RR:'Баруун гарын ядам',RP:'Баруун гарын чигчий'};
+const ROWS=[
+ [['=','LP'],['№','LP'],['-','LR'],['"','LM'],['₮','LI'],[':','LI'],['.','RI'],['_','RI'],[',','RM'],['%','RR'],['?','RP'],['е','RP'],['щ','RP'],['⌫','',2,'fn']],
+ [['Tab','',1.5,'fn'],['ф','LP'],['ц','LR'],['у','LM'],['ж','LI'],['э','LI'],['н','RI'],['г','RI'],['ш','RM'],['ү','RR'],['з','RP'],['к','RP'],['ъ','RP'],['','',1.5,'fn']],
+ [['Caps','',1.75,'fn'],['й','LP'],['ы','LR'],['б','LM'],['ө','LI',1,'bump'],['а','LI'],['х','RI'],['р','RI',1,'bump'],['о','RM'],['л','RR'],['д','RP'],['п','RP'],['Enter','',2.25,'fn']],
+ [['Shift','',2.25,'fn'],['я','LP'],['ч','LR'],['ё','LM'],['с','LI'],['м','LI'],['и','RI'],['т','RI'],['ь','RM'],['в','RR'],['ю','RP'],['Shift','',2.75,'fn']],
+ [['','',4.5,'fn'],[' ','LT',6],['','',4.5,'fn']]
+];
+const FING={};ROWS.forEach(r=>r.forEach(k=>{if(k[1])FING[k[0]]=k[1]}));FING[' ']='RT';
+const BOTTOM=['я','ч','ё','с','м','и','т','ь','в','ю'];
+const FINGERS8=['LP','LR','LM','LI','RI','RM','RR','RP'];
+const FLET={LP:['Я','Й'],LR:['Ч','Ы'],LM:['Ё','Б'],LI:['С М','Ө А'],RI:['И Т','Х Р'],RM:['Ь','О'],RR:['В','Л'],RP:['Ю','Д П']};
+const CODE={KeyQ:'ф',KeyW:'ц',KeyE:'у',KeyR:'ж',KeyT:'э',KeyY:'н',KeyU:'г',KeyI:'ш',KeyO:'ү',KeyP:'з',BracketLeft:'к',BracketRight:'ъ',KeyA:'й',KeyS:'ы',KeyD:'б',KeyF:'ө',KeyG:'а',KeyH:'х',KeyJ:'р',KeyK:'о',KeyL:'л',Semicolon:'д',Quote:'п',KeyZ:'я',KeyX:'ч',KeyC:'ё',KeyV:'с',KeyB:'м',KeyN:'и',KeyM:'т',Comma:'ь',Period:'в',Slash:'ю',Minus:'е',Equal:'щ',Space:' '};
+
+const ITEMS=[
+ {id:'lesson',grp:0,kind:'lesson',ic:'📖',ac:'#38bdf8',tag:'Мэдэхүй',name:'Доод эгнээтэй танилцах',desc:'Слайд үзэж, 10 товчлуурын хурууг олно.'},
+ {id:'match',grp:0,kind:'match',ic:'🧩',ac:'#a78bfa',tag:'1-р түвшин',name:'Хуруунд нь тааруул',desc:'Үсэг бүрийг дардаг хуруунд нь байрлуул.'},
+ {id:'order',grp:0,kind:'order',ic:'🔢',ac:'#2dd4bf',tag:'2-р түвшин',name:'Эгнээг эмхэл',desc:'Доод эгнээний үсгүүдийг гар дээрх дарааллаар нь байрлуул.'},
+ {id:'yn',grp:0,kind:'yn',ic:'✅',ac:'#fbbf24',tag:'3-р түвшин',name:'Тийм үү, үгүй юү?',desc:'10 өгүүлбэрийн үнэн худлыг ял.'},
+ {id:'warm',grp:1,kind:'type',ic:'🔥',ac:'#fb7185',tag:'Халаалт',name:'с, м, и, т — эхний алхам',desc:'Долоовор хуруугаа доош шилжүүлж дасгална.',text:'өсө өсө өмө өмө рир рир рт рт сс мм ии тт см мс ит ти өсө рир'},
+ {id:'e12a',grp:1,kind:'type',ic:'⌨️',ac:'#38bdf8',tag:'Дасгал 12',name:'с, м, и, т — хослол',desc:'Сурах бичгийн түүвэр үсэг, хослол.',text:'р и р т өс өм хир хит өмс амс сө саа маа мөө рий тий хий'},
+ {id:'e12b',grp:1,kind:'type',ic:'📝',ac:'#38bdf8',tag:'Дасгал 12',name:'с, м, и, т — үгс',desc:'Түүвэр үгийг зөв байрлалаар бичнэ.',text:'мөөхий тэнгэрийн мал мод хот том тос хас алт сур мэх моод топ сайхан сунгаж цацсан зүсэр хасар тарган тоомсог баатарлаг бийр цасан даам тойрог тором тийм иймд'},
+ {id:'e13',grp:1,kind:'type',ic:'✍️',ac:'#2dd4bf',tag:'Дасгал 13',name:'ё, ь үсэг',desc:'Дунд хуруугаараа ё, ь-г бичнэ.',text:'охь бохь барь хорь толь дарь суурьд сургууль ёотон ёроол ёндон ёохор ёмбоо ёсоор тоть бахь соль харь морь ёслол оёдол ёсгүй томьёо'},
+ {id:'e14a',grp:1,kind:'type',ic:'🎯',ac:'#fbbf24',tag:'Дасгал 14',name:'в, ю, я, ч — хослол',desc:'Ядам, чигчий хуруугаа дасгална.',text:'юх юр юо юл юд юп яа яө яб яы яй ин ихн тг ый вз юз юк мэ ма сж сөж ёу чц чый яф нт нь гв гю иг иш иү из ик мж му мц мф ёз ёж ёц ёф чз чж чу чф яж яу яц'},
+ {id:'e14b',grp:1,kind:'type',ic:'🚀',ac:'#a78bfa',tag:'Дасгал 14',name:'в, ю, я, ч — үгс 1',desc:'Богино түүвэр үгс, 1-р хэсэг.',text:'айл мал мод хот алд юмс яав хор сар бой тов бол бид мах том бэх хад төв хөх ойр хол хас алт өвс өмч тал тос амь сав хал дөр бах авч хар ард аль сам бич бас яам бат хөл'},
+ {id:'e14c',grp:1,kind:'type',ic:'💡',ac:'#a78bfa',tag:'Дасгал 14',name:'в, ю, я, ч — үгс 2',desc:'Түүвэр үгс, 2-р хэсэг.',text:'пар пир пас пис пад пид хая ёст ёгт ёрч харь соль боль бахь байр ваар хайч тоть ясны хайр сайр хивс олны газар тойр бийр юмаа хойт ямар тавь саад болд товч орос ачит амьд аяар тоос барс олов ямба өөлд өдөр бөөр өрөө'},
+ {id:'quiz',grp:2,kind:'quiz',ic:'🖐️',ac:'#fb7185',tag:'Тоглоом',name:'Хуруугаа таа',desc:'Үсэг харуулахад зөв хурууг сонго.'},
+ {id:'rain',grp:2,kind:'rain',ic:'🌧️',ac:'#38bdf8',tag:'Тоглоом',name:'Үсгийн бороо',desc:'Унаж буй үсгийг газарт хүрэхээс өмнө бич.'},
+ {id:'test',grp:2,kind:'test',ic:'🏆',ac:'#fbbf24',tag:'Шалгалт',name:'1 минутын шалгалт',desc:'Хурд, нарийвчлалаа шалга.'}
+];
+const GROUPS=['Мэдэхүй — ойлгоё','Чадахуй — бичиж сурцгаая','Тоглоом ба шалгалт'];
+const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const TESTWORDS=[...new Set((BYID.e12b.text+' '+BYID.e13.text+' '+BYID.e14b.text+' '+BYID.e14c.text).split(' '))].filter(w=>[...w].some(c=>BOTTOM.includes(c)));
+const BADGES=[
+ ['first','🌱','Анхны алхам','Нэг алхам дуусгах',p=>Object.keys(p.ex).length>0],
+ ['know','🧠','Мэдлэгтэн','Мэдэхүйн 4 алхмыг дуусгах',p=>ITEMS.filter(i=>i.grp===0).every(i=>p.ex[i.id])],
+ ['acc','🎯','Алдаагүй','Бичих дасгалыг 100% зөв',p=>Object.entries(p.ex).some(([k,v])=>BYID[k]?.kind==='type'&&v.acc>=100)],
+ ['finger','🖐️','Хурууны мастер','Хуруу таах тоглоомд 10/10',p=>(p.ex.quiz?.score||0)>=10],
+ ['rain','🌧️','Борооны баатар','Үсгийн бороонд 30+ оноо',p=>(p.ex.rain?.score||0)>=30],
+ ['speed','⚡','Хурдан хуруу','Шалгалтад минутад 80+ тэмдэгт',p=>(p.ex.test?.cpm||0)>=80],
+ ['all','👑','Доод эгнээний эзэн',`Бүх ${ITEMS.length} алхмыг дуусгах`,p=>ITEMS.every(i=>p.ex[i.id])]
+];
+const TIPS=[
+ ['Бичихдээ гарын товчлуур руу харж бичнэ.',false,'Дэлгэц рүү харж, товчлуурыг харахгүйгээр бичнэ.'],
+ ['Хуруугаа товчлуур дээр хүчтэй цохиж дарна.',false,'Товчлуурыг хөнгөн дарна.'],
+ ['Доод эгнээний үсгийг дараад хуруугаа үндсэн байрлалдаа буцаана.',true,'Тийм. Хуруу үргэлж үндсэн байрлалдаа буцна.'],
+ ['Том үсэг бичихдээ эсрэг гарын чигчий хуруугаар Shift дарна.',true,'Тийм. Жишээ нь Т-г бичихдээ зүүн гарын чигчий хуруугаар Shift дарна.'],
+ ['Сул зайг эрхий хуруугаар дарна.',true,'Тийм. Хоёр гарын эрхий хуруу сул зайн товчлуур дээр байна.'],
+ ['Хурдан бичих нь зөв бичихээс илүү чухал.',false,'Эхлээд зөв, дараа нь хурдан.'],
+ ['Гарын үндсэн байрлалд баруун гарын долоовор хуруу Р үсэг дээр байна.',true,'Тийм. Баруун гар: Р О Л Д, зүүн гар: Й Ы Б Ө.']
+];
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const stars=(n,max=3)=>'<span class="stars">'+[...Array(max)].map((_,i)=>`<span class="${i<n?'on':''}">★</span>`).join('')+'</span>';
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmtDate=t=>{if(!t)return '—';const d=new Date(t);return d.toLocaleDateString('mn-MN',{month:'2-digit',day:'2-digit'})+' '+d.toLocaleTimeString('mn-MN',{hour:'2-digit',minute:'2-digit'})};
+const ring=(pct,sz=46,col='#38bdf8')=>{const r=sz/2-5,c=2*Math.PI*r;return `<svg class="ring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="rgba(125,211,252,.15)" stroke-width="5"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})" style="filter:drop-shadow(0 0 4px ${col})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${sz/4}" font-weight="900" fill="#e6f1ff">${Math.round(pct)}%</text></svg>`};
+let toastT=0;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#38bdf8','#818cf8','#fbbf24','#34d399','#fb7185','#2dd4bf'];
+  for(let i=0;i<90;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%6];d.style.animationDuration=(1.6+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
+
+/* ================= storage ================= */
+const LS='bichver6-dood-egnee-v2';
+let store={cur:null,students:{},last:{}};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+let db=null,isOwner=false,synced=false;
+const me=()=>store.cur&&store.students[store.cur];
+const blank=(name,cls,pin)=>({id:'s'+hash(cls.toLowerCase()+'|'+name.toLowerCase()+'|'+pin),name,cls,ex:{},err:{},hist:[],updated:0});
+function merge(a,b){
+  if(!b)return a;const o=JSON.parse(JSON.stringify(a));
+  for(const [k,v] of Object.entries(b.ex||{})){const c=o.ex[k]||{};o.ex[k]={stars:Math.max(c.stars||0,v.stars||0),acc:Math.max(c.acc||0,v.acc||0),cpm:Math.max(c.cpm||0,v.cpm||0),score:Math.max(c.score||0,v.score||0),tries:Math.max(c.tries||0,v.tries||0),last:Math.max(c.last||0,v.last||0)}}
+  for(const [k,v] of Object.entries(b.err||{}))o.err[k]=Math.max(o.err[k]||0,v);
+  const seen=new Set(o.hist.map(h=>h.t));o.hist=[...o.hist,...(b.hist||[]).filter(h=>!seen.has(h.t))].sort((x,y)=>x.t-y.t).slice(-30);
+  o.updated=Math.max(a.updated||0,b.updated||0);return o;
+}
+let writing=null,pending=false;
+function push(){
+  const p=me();if(!db||!p)return;
+  if(writing){pending=true;return}
+  writing=db.doc('progress/'+p.id).set(JSON.parse(JSON.stringify(p))).then(()=>{synced=true}).catch(()=>{synced=false}).finally(()=>{writing=null;renderWho();if(pending){pending=false;push()}});
+}
+function persist(){const p=me();if(p)p.updated=Date.now();saveLocal();push();renderWho()}
+function record(id,r,err){
+  const p=me();if(!p)return;const before=BADGES.filter(b=>b[4](p)).map(b=>b[0]);const c=p.ex[id]||{tries:0};
+  p.ex[id]={stars:Math.max(c.stars||0,r.stars),acc:Math.max(c.acc||0,r.acc||0),cpm:Math.max(c.cpm||0,r.cpm||0),score:Math.max(c.score||0,r.score||0),tries:(c.tries||0)+1,last:Date.now()};
+  if(err)for(const [k,v] of Object.entries(err))p.err[k]=(p.err[k]||0)+v;
+  p.hist.push({t:Date.now(),ex:id,stars:r.stars,acc:r.acc??null,cpm:r.cpm??null,score:r.score??null});p.hist=p.hist.slice(-30);
+  persist();
+  const nb=BADGES.filter(b=>b[4](p)&&!before.includes(b[0]));
+  if(nb.length)setTimeout(()=>toast(`${nb[0][1]} Шинэ тэмдэг: ${nb[0][2]}!`),600);
+  if(r.stars===3)confetti();
+}
+const xpOf=p=>Object.values(p.ex).reduce((s,v)=>s+(v.stars||0)*10,0);
+
+/* ================= header ================= */
+function renderWho(){
+  const p=me(),w=$('#who');
+  if(!p){w.innerHTML='';return}
+  const st=db?(synced?'<span class="sync ok" title="Багшид илгээсэн"></span>':'<span class="sync" title="Хадгалж байна"></span>'):'<span class="sync" title="Зөвхөн энэ компьютерт хадгалсан"></span>';
+  w.innerHTML=`<span class="ava">${esc([...p.name][0]||'?')}</span><span>${esc(p.name)} · ${esc(p.cls)}</span><span class="xp">${xpOf(p)} XP</span>${st}<button id="out">Гарах</button>`;
+  $('#out').onclick=()=>{store.cur=null;saveLocal();location.hash='home';route()};
+}
+
+/* ================= keyboard + hands ================= */
+function kbHTML(opts={}){
+  return '<div class="kb" aria-label="Монгол гар">'+ROWS.map((r,ri)=>'<div class="kr">'+r.map(k=>{
+    const [ch,f,w=1,cl='']=k;const fc=f?`--fc:var(--${f})`:'';
+    const lab=ch===' '?'зай авах':ch.toUpperCase();
+    const dim=opts.focus&&ri!==3&&ch!==' '&&!cl.includes('fn')?' dim':'';
+    return `<button type="button" class="key ${cl}${ri===3&&f?' row3':''}${dim}" style="flex-grow:${w};${fc}" data-k="${esc(ch)}" ${cl.includes('fn')?'tabindex="-1" disabled':''}>${esc(lab)}</button>`}).join('')+'</div>').join('')+'</div>';
+}
+function handsHTML(pick){
+  const W=48,B=176,L=[['LP',24,112],['LR',78,146],['LM',132,162],['LI',186,146]];
+  const fing=(id,x,h)=>{const [bot,home]=FLET[id],top=B-h,big=bot.length>1?22:30;
+    return `<g class="f" data-f="${id}" style="--fc:var(--${id})"><title>${FN[id]} хуруу${pick?'':': '+bot}</title><rect class="b" x="${x}" y="${top}" width="${W}" height="${h+14}" rx="24"/><ellipse class="n" cx="${x+W/2}" cy="${top+16}" rx="14" ry="10"/>${pick?'':`<text x="${x+W/2}" y="${top+46}" text-anchor="middle" font-size="${big}">${bot}</text><text x="${x+W/2}" y="${B-10}" text-anchor="middle" font-size="13" opacity=".75">${home}</text>`}</g>`};
+  let s='';
+  L.forEach(([id,x,h])=>{s+=fing(id,x,h);s+=fing('R'+id[1],600-x-W,h)});
+  s+=`<rect class="palm" x="18" y="170" width="222" height="86" rx="34"/><rect class="palm" x="360" y="170" width="222" height="86" rx="34"/>`;
+  const th=(id,x,rot)=>`<g class="f" data-f="${id}" style="--fc:var(--${id})"><title>Эрхий хуруу: зай авах</title><g transform="rotate(${rot} ${x+23} 220)"><rect class="b" x="${x}" y="172" width="46" height="92" rx="23"/>${pick?'':`<text x="${x+23}" y="205" text-anchor="middle" font-size="13">зай</text>`}</g></g>`;
+  s+=th('LT',236,-48)+th('RT',318,48);
+  s+=`<text class="pl" x="129" y="232" text-anchor="middle" font-size="18">Зүүн гар</text><text class="pl" x="471" y="232" text-anchor="middle" font-size="18">Баруун гар</text>`;
+  return `<svg class="hands${pick?' pick':''}" viewBox="0 -14 600 284" role="img" aria-label="Хоёр гар: хуруу бүр дээр дардаг үсэг нь бичигдсэн">${s}</svg>`;
+}
+function lightFingers(root,ids){
+  root.querySelectorAll('.hands .f.on').forEach(k=>k.classList.remove('on'));
+  root.querySelectorAll('.hands').forEach(h=>h.classList.toggle('act',ids.length>0));
+  ids.forEach(f=>root.querySelectorAll(`.hands .f[data-f="${f}"]`).forEach(e=>e.classList.add('on')));
+}
+function lightKey(root,ch){
+  root.querySelectorAll('.key.next').forEach(k=>k.classList.remove('next'));
+  if(ch==null)return lightFingers(root,[]);const lc=ch.toLowerCase();
+  root.querySelectorAll('.key').forEach(k=>{if(k.dataset.k===lc)k.classList.add('next')});
+  const f=FING[lc],ids=f?[f]:[];
+  if(f&&ch!==lc)ids.push(f[0]==='L'?'RP':'LP');
+  lightFingers(root,ids);
+}
+function flashKey(root,ch,ok){
+  const k=[...root.querySelectorAll('.key')].find(k=>k.dataset.k===ch.toLowerCase());if(!k)return;
+  const c=ok?'hit':'miss';k.classList.add(c);setTimeout(()=>k.classList.remove(c),160);
+}
+
+/* ================= key input ================= */
+let onChar=null,cleanup=null;
+function keyChar(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return null;
+  if(e.key&&e.key.length===1&&/[\u0400-\u04FF ]/.test(e.key))return e.key;
+  const m=CODE[e.code];if(!m)return null;
+  return e.shiftKey?m.toUpperCase():m;
+}
+addEventListener('keydown',e=>{
+  if(!onChar)return;const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;
+  const ch=keyChar(e);if(ch==null)return;e.preventDefault();onChar(ch);
+});
+function bindKbClicks(root){root.querySelectorAll('.key:not(.fn)').forEach(k=>k.addEventListener('click',()=>onChar&&onChar(k.dataset.k)))}
+
+/* ================= modal ================= */
+function showResult(title,st,lines,again,next){
+  $('#mbody').innerHTML=`<div style="font-size:52px">${st===3?'🏆':st===2?'🌟':'👍'}</div><h2>${esc(title)}</h2>${stars(st)}<div style="display:grid;gap:8px;margin:14px 0">${lines.map(l=>`<div class="pill">${l}</div>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn ghost" id="m-again">Дахин хийх</button>${next?`<button class="btn" id="m-next">Дараагийнх →</button>`:''}<button class="btn ghost" id="m-home">Нүүр</button></div>`;
+  $('#modal').hidden=false;
+  $('#m-again').onclick=()=>{$('#modal').hidden=true;again()};
+  $('#m-home').onclick=()=>{$('#modal').hidden=true;location.hash='home'};
+  if(next)$('#m-next').onclick=()=>{$('#modal').hidden=true;location.hash=next};
+  setTimeout(()=>($('#m-next')||$('#m-again')).focus(),30);
+}
+const routeOf=it=>it.kind==='type'?'ex-'+it.id:it.id;
+const nextOf=id=>{const i=ITEMS.findIndex(x=>x.id===id);const n=ITEMS[i+1];return n?routeOf(n):null};
+const head=(it,sub)=>`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="tag" style="--ac:${it.ac}">${it.ic} ${esc(it.tag)}</span><a href="#home" class="back">← Нүүр</a></div><h1>${esc(it.name)}</h1><p class="mut" style="max-width:70ch">${sub}</p>`;
+
+/* ================= login ================= */
+function vLogin(){
+  const l=store.last||{};
+  app.innerHTML=`<section class="hero"><div><span class="eyebrow"><b></b>Мэдээллийн технологи · 6-р анги · Бүлэг II</span>
+  <h1 class="glow">Гарын доод эгнээний үсэг</h1>
+  <p class="lead">Я Ч Ё С М И Т Ь В Ю — 10 үсгийг харахгүйгээр, зөв хуруугаар бичиж сурцгаая! Слайд хичээл, 3 түвшний даалгавар, 7 бичих дасгал, 2 тоглоом, 1 шалгалт. Од цуглуулж, тэмдэг аваад, ахицаа хянаарай!</p>
+  <form class="card" id="lf" style="max-width:560px"><h3>👋 Нэвтрэх</h3>
+   <div class="grid2" style="gap:12px"><div><label class="lb" for="lc">Анги</label><input class="inp" id="lc" list="cls" required maxlength="10" placeholder="ж: 6а" value="${esc(l.cls||'')}"><datalist id="cls">${['6а','6б','6в','6г','6д','6е','6ж'].map(c=>`<option value="${c}">`).join('')}</datalist></div>
+   <div><label class="lb" for="ln">Овог нэр</label><input class="inp" id="ln" required maxlength="40" autocomplete="off" placeholder="ж: Б.Болд" value="${esc(l.name||'')}"></div></div>
+   <label class="lb" for="lp">Нууц тоо (4 оронтой)</label><input class="inp" id="lp" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="Анх удаа бол өөрөө зохиогоод санаарай">
+   <p class="note">Дараа дахин орохдоо анги, нэр, нууц тоогоо яг ижлээр бичвэл өмнөх ахиц чинь гарч ирнэ.</p>
+   <button class="btn">Эхлэх 🚀</button></form></div>
+  <div class="viz">${floaters()}${kbHTML({focus:true})}${handsHTML()}</div></section>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();
+    const name=$('#ln').value.trim().replace(/\s+/g,' '),cls=$('#lc').value.trim().toLowerCase().replace(/\s/g,''),pin=$('#lp').value.trim();
+    if(!name||!cls||!/^\d{4}$/.test(pin)){toast('Анги, нэр, 4 оронтой нууц тоогоо бичээрэй');return}
+    let p=blank(name,cls,pin);p=merge(p,store.students[p.id]);
+    if(db){try{const s=await db.doc('progress/'+p.id).get();if(s.exists)p=merge(p,s.data())}catch(e){}}
+    store.students[p.id]=p;store.cur=p.id;store.last={cls,name};persist();toast(`Тавтай морил, ${name}!`);route()};
+}
+const floaters=()=>[['⌨️','-14px','12%'],['🖐️','8%','-14px'],['⭐','-12px','78%'],['🎯','86%','-12px']].map(([e,t,l],i)=>`<span class="fl" style="top:${t};left:${l};animation-delay:${i*.7}s" aria-hidden="true">${e}</span>`).join('');
+
+/* ================= home ================= */
+function vHome(){
+  const p=me(),xp=xpOf(p),lvl=1+Math.floor(xp/40),into=xp%40;
+  const done=ITEMS.filter(i=>p.ex[i.id]).length,tot=Object.values(p.ex).reduce((s,v)=>s+v.stars,0);
+  const types=Object.entries(p.ex).filter(([k])=>['type','test'].includes(BYID[k]?.kind));
+  const acc=types.length?Math.round(types.reduce((s,[,v])=>s+v.acc,0)/types.length):0;
+  const nextIt=ITEMS.find(i=>!p.ex[i.id])||ITEMS.find(i=>(p.ex[i.id].stars||0)<3)||ITEMS[ITEMS.length-1];
+  const weak=Object.entries(p.err).filter(([k])=>k.trim()).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const hist=p.hist.filter(h=>h.acc!=null).slice(-10);
+  app.innerHTML=`<section class="hero"><div><span class="eyebrow"><b></b>Түвшин ${lvl} · ${xp} XP</span>
+  <h1 class="glow">Сайн уу, ${esc(p.name.split(/[ .]/).filter(Boolean).pop()||p.name)}!</h1>
+  <p class="lead">Доод эгнээний 10 үсгийг зөв хуруугаар, товчлуур харахгүйгээр бичиж сурцгаая.</p>
+  <div class="lvl" title="Дараагийн түвшин хүртэл"><i style="width:${into/40*100}%"></i></div><p class="note">Түвшин ${lvl+1} хүртэл ${40-into} XP</p>
+  <div class="stats"><div class="stat"><b>${done}/${ITEMS.length}</b><span>алхам</span></div><div class="stat"><b>${tot}★</b><span>од</span></div><div class="stat"><b>${acc}%</b><span>нарийвчлал</span></div><div class="stat"><b>${p.ex.test?.cpm||0}</b><span>тэмдэгт/мин</span></div></div>
+  <div style="margin-top:18px"><button class="btn" id="cont">${nextIt.ic} Үргэлжлүүлэх: ${esc(nextIt.name)}</button></div></div>
+  <div class="viz">${floaters()}${kbHTML({focus:true})}${handsHTML()}</div></section>
+  ${GROUPS.map((g,gi)=>{const its=ITEMS.filter(i=>i.grp===gi);const pct=its.reduce((s,i)=>s+(p.ex[i.id]?.stars||0),0)/(its.length*3)*100;
+   return `<div class="sec"><h2>${g}</h2><span class="mut sm">${Math.round(pct)}% гүйцэтгэл</span></div><div class="tiles">${its.map(it=>{const r=p.ex[it.id],n=ITEMS.indexOf(it)+1;
+    return `<a class="tile${r?' done':''}" style="--ac:${it.ac}" href="#${routeOf(it)}">${ring((r?.stars||0)/3*100,46,it.ac)}<span class="ic">${it.ic}</span><span class="num">${n}. ${esc(it.tag)}</span><h3>${esc(it.name)}</h3><span class="mut sm">${esc(it.desc)}</span>${stars(r?.stars||0)}<span class="sm mut">${r?(it.kind==='type'||it.kind==='test'?`${r.acc}% · ${r.cpm} тэмд/мин`:it.kind==='lesson'?'Дууссан':'Шилдэг оноо: '+r.score):'Эхлээгүй'}</span></a>`}).join('')}</div>`}).join('')}
+  <div class="grid2" style="margin-top:26px">
+   <div class="card"><h2>🏅 Тэмдэгүүд</h2><div class="badges">${BADGES.map(([id,ic,n,d,f])=>`<div class="badge${f(p)?' got':''}"><span class="bi">${ic}</span>${esc(n)}<div class="note" style="font-weight:600">${esc(d)}</div></div>`).join('')}</div></div>
+   <div class="card"><h2>📈 Сүүлийн дасгалууд</h2>${hist.length?`<div class="bars">${hist.map(h=>`<div><span>${esc(BYID[h.ex]?.name||h.ex)}</span><span class="t"><i style="width:${h.acc}%;background:${h.acc>=95?'var(--ok)':h.acc>=85?'':'var(--bad)'}"></i></span><span>${h.acc}%</span></div>`).join('')}</div>`:'<p class="mut">Бичих дасгал хийхээр нарийвчлал чинь энд харагдана.</p>'}
+   ${weak.length?`<h3 style="margin-top:16px">Анхаарах үсгүүд</h3><div class="row">${weak.map(([k,v])=>`<span class="pill" style="border-bottom:3px solid var(--${FING[k]||'line'})">${esc(k.toUpperCase())} <small>${v} алдаа · ${esc(FN[FING[k]]||'')}</small></span>`).join('')}</div>`:''}</div>
+  </div>`;
+  $('#cont').onclick=()=>{location.hash=routeOf(nextIt)};
+}
+
+/* ================= lesson (slides + explore) ================= */
+function vLesson(){
+  const it=BYID.lesson,explored=new Set();
+  const SL=[
+   {t:'Доод эгнээ гэж юу вэ?',b:`<p>Компьютерын гарын <b>гурав дахь эгнээг</b> доод эгнээ гэнэ. Үүнд 10 үсэг бий:</p><div class="lchips">${BOTTOM.map(c=>`<span class="lchip" style="--fc:var(--${FING[c]})">${c.toUpperCase()}</span>`).join('')}</div><p style="margin-top:12px">Үсэг бүрийг <b>тодорхой хуруугаар</b> дарна. Хурууны өнгө, товчлуурын өнгө ижил байгааг ажиглаарай.</p>`,f:FINGERS8},
+   {t:'Зүүн гар',b:`<p>Хуруунууд үндсэн байрлал <b>Й Ы Б Ө</b> дээрээс доош шилжинэ:</p><ul><li><b style="color:var(--LP)">Чигчий</b> → Я</li><li><b style="color:var(--LR)">Ядам</b> → Ч</li><li><b style="color:var(--LM)">Дунд</b> → Ё</li><li><b style="color:var(--LI)">Долоовор</b> → С ба М</li></ul><p>Долоовор хуруу хоёр үсэг дардаг: С (шууд доош), М (баруун тийш).</p>`,f:['LP','LR','LM','LI']},
+   {t:'Баруун гар',b:`<p>Хуруунууд үндсэн байрлал <b>Р О Л Д</b> дээрээс доош шилжинэ:</p><ul><li><b style="color:var(--RI)">Долоовор</b> → И ба Т</li><li><b style="color:var(--RM)">Дунд</b> → Ь</li><li><b style="color:var(--RR)">Ядам</b> → В</li><li><b style="color:var(--RP)">Чигчий</b> → Ю</li></ul><p>Т-г шууд доош, И-г зүүн тийш шилжиж дарна.</p>`,f:['RI','RM','RR','RP']},
+   {t:'Зөв бичих 5 дүрэм',b:`<ol><li>Үсгийн байрлал, дарах хурууг цээжилнэ.</li><li>Хуруугаа товчлуур дээр шүргэх төдий байлгаж, <b>хөнгөн</b> дарна.</li><li>Товчлуур биш, <b>дэлгэц рүү</b> харж бичнэ.</li><li>Дарсны дараа хуруугаа <b>үндсэн байрлалдаа</b> буцаана.</li><li>Яарахгүй: эхлээд <b>зөв</b>, дараа нь <b>хурдан</b>.</li></ol><p class="note">Том үсэг: эсрэг гарын чигчий хуруугаар Shift дарна.</p>`,f:['LT','RT']}
+  ];
+  app.innerHTML=`${head(it,'Слайдыг гүйлгэж үзээд, доорх гар дээр доод эгнээний 10 товчлуурыг бүгдийг нь дарж хурууг нь олоорой.')}
+  <div class="slides" id="sl">${SL.map((s,i)=>`<div class="slide" data-i="${i}"><div><span class="tag">${i+1}/${SL.length}</span><h2 style="margin-top:10px">${s.t}</h2>${s.b}</div><div>${handsHTML()}</div></div>`).join('')}</div>
+  <div class="dots"><button class="btn ghost" id="sp" aria-label="Өмнөх слайд">←</button>${SL.map((_,i)=>`<i data-i="${i}"></i>`).join('')}<button class="btn ghost" id="sn" aria-label="Дараагийн слайд">→</button></div>
+  <div class="grid2" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+   <div class="card"><h3>🔍 Товчлуур бүрийг дарж үз: <span id="cnt">0</span>/10</h3><div id="kbx">${kbHTML({focus:true})}${handsHTML()}</div><p class="note" style="text-align:center">Хурууны үзүүрт том үсгээр доод эгнээнд дардаг үсэг, ёроолд нь жижгээр үндсэн байрлалын үсэг бичигдсэн.</p><p class="hint" id="info">Товчлуур дээр дар, эсвэл гараараа бич</p></div>
+   <div class="card"><h3>Хуруу ба үсэг</h3><div class="fmap">${[['LP','Я'],['LR','Ч'],['LM','Ё'],['LI','С, М'],['RI','И, Т'],['RM','Ь'],['RR','В'],['RP','Ю']].map(([f,l])=>`<div style="--fc:var(--${f})"><span style="font:800 22px var(--fh);color:var(--fc)">${l}</span><div class="note">${FN[f]}</div></div>`).join('')}</div>
+   <div style="margin-top:18px"><button class="btn" id="finish" disabled>10 товчлуурыг бүгдийг нь олоорой</button></div></div></div>`;
+  const sl=$('#sl'),slides=[...sl.children];
+  slides.forEach((s,i)=>lightFingers(s,SL[i].f));
+  let cur=0;const dots=[...document.querySelectorAll('.dots i')];
+  const setDot=()=>dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+  const go=i=>{cur=Math.max(0,Math.min(SL.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});setDot()};
+  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;setDot()}},{passive:true});
+  $('#sp').onclick=()=>go(cur-1);$('#sn').onclick=()=>go(cur+1);dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));setDot();
+  const root=$('#kbx');
+  onChar=ch=>{if(ch==='ArrowLeft'||ch==='ArrowRight')return;const lc=ch.toLowerCase();lightKey(root,lc);const f=FING[lc];
+    $('#info').innerHTML=f?`<span style="color:var(--${f})">${esc(lc===' '?'Зай':lc.toUpperCase())}</span> — ${FN[f]} хуруу`:'';
+    if(BOTTOM.includes(lc)){explored.add(lc);$('#cnt').textContent=explored.size;
+      root.querySelectorAll('.key').forEach(k=>{if(explored.has(k.dataset.k))k.classList.add('seen')});
+      if(explored.size===10){const b=$('#finish');if(b.disabled){b.disabled=false;b.textContent='Хичээлийг дуусгах ✓';toast('Бүх 10 товчлуурыг оллоо!')}}}};
+  bindKbClicks(root);
+  const ak=e=>{if(e.target.closest?.('input'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)};
+  addEventListener('keydown',ak);cleanup=()=>removeEventListener('keydown',ak);
+  $('#finish').onclick=()=>{record('lesson',{stars:3});showResult('Сайн байна!',3,['Доод эгнээний 10 үсгийн хурууг олж тогтоолоо.'],vLesson,nextOf('lesson'))};
+}
+
+/* ================= match ================= */
+function vMatch(){
+  const it=BYID.match;let sel=null,miss=0,placed=0;
+  app.innerHTML=`${head(it,'Дээрх үсгээс нэгийг сонгоод, түүнийг дардаг хурууны хайрцаг дээр дар. Компьютерын гар дээр тухайн үсгийг бичиж бас сонгож болно.')}
+  <div class="tr-top"><div class="pill"><small>Байрлуулсан</small><span id="pl">0</span>/10</div><div class="pill"><small>Алдаа</small><span id="ms">0</span></div></div>
+  <div class="card"><div class="row" id="pool">${shuffle(BOTTOM).map(c=>`<button class="chip" data-c="${c}">${c.toUpperCase()}</button>`).join('')}</div>
+  <div class="buckets">${FINGERS8.map(f=>`<button class="bucket" data-f="${f}" style="--fc:var(--${f})"><b>${FN[f]}</b><span class="in"></span></button>`).join('')}</div></div>`;
+  const pick=c=>{const b=app.querySelector(`.chip[data-c="${c}"]:not(.gone)`);if(!b)return;app.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=c};
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>pick(b.dataset.c));
+  onChar=ch=>pick(ch.toLowerCase());
+  app.querySelectorAll('.bucket').forEach(bk=>bk.onclick=()=>{
+    if(!sel){toast('Эхлээд үсгээ сонго');return}
+    if(FING[sel]===bk.dataset.f){const s=document.createElement('span');s.textContent=sel.toUpperCase();bk.querySelector('.in').appendChild(s);app.querySelector(`.chip[data-c="${sel}"]`).classList.add('gone');sel=null;placed++;$('#pl').textContent=placed;
+      if(placed===10){const st=miss===0?3:miss<=2?2:1,score=Math.max(0,10-miss);record('match',{stars:st,score});setTimeout(()=>$('.buckets')&&showResult('Бүгдийг нь тааруулчихлаа!',st,[`Алдаа: <b>${miss}</b>`,st<3?'3 од авахын тулд алдаагүй тааруулаарай':'Алдаагүй!'],vMatch,nextOf('match')),400)}}
+    else{miss++;$('#ms').textContent=miss;bk.classList.remove('bad');void bk.offsetWidth;bk.classList.add('bad');toast(`${sel.toUpperCase()} үсгийг ${FN[bk.dataset.f].toLowerCase()} хуруугаар дардаггүй`)}});
+}
+
+/* ================= order ================= */
+function vOrder(){
+  const it=BYID.order;let pos=0,miss=0;
+  app.innerHTML=`${head(it,'Гарын доод эгнээнд зүүнээс баруун тийш ямар дарааллаар үсэг байрладаг вэ? Доорх үсгүүдээс дарааллаар нь сонгож нүднүүдийг бөглө.')}
+  <div class="tr-top"><div class="pill"><small>Бөглөсөн</small><span id="pl">0</span>/10</div><div class="pill"><small>Алдаа</small><span id="ms">0</span></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><b class="mut sm">← Зүүн гар</b><b class="mut sm">Баруун гар →</b></div>
+  <div class="slots">${BOTTOM.map((c,i)=>`<div class="slot" style="--fc:var(--${FING[c]})" data-i="${i}"></div>`).join('')}</div>
+  <div class="row" id="pool" style="justify-content:center">${shuffle(BOTTOM).map(c=>`<button class="chip" data-c="${c}">${c.toUpperCase()}</button>`).join('')}</div>
+  <p class="note" style="text-align:center;margin-top:12px">Нүдний доод талын өнгө нь тухайн товчлуурыг дардаг хурууны өнгө. Энэ нь сэжүүр болно!</p></div>`;
+  const slots=[...app.querySelectorAll('.slot')];const mark=()=>slots.forEach((s,i)=>s.classList.toggle('cur',i===pos));mark();
+  const tryC=c=>{const b=app.querySelector(`.chip[data-c="${c}"]:not(.gone)`);if(!b)return;
+    if(c===BOTTOM[pos]){slots[pos].textContent=c.toUpperCase();slots[pos].classList.add('f');b.classList.add('gone');pos++;$('#pl').textContent=pos;mark();
+      if(pos===10){const st=miss===0?3:miss<=2?2:1;record('order',{stars:st,score:Math.max(0,10-miss)});setTimeout(()=>$('.slots')&&showResult('Эгнээ бүрдлээ!',st,['Я Ч Ё С М И Т Ь В Ю',`Алдаа: <b>${miss}</b>`],vOrder,nextOf('order')),400)}}
+    else{miss++;$('#ms').textContent=miss;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}};
+  app.querySelectorAll('#pool .chip').forEach(b=>b.onclick=()=>tryC(b.dataset.c));
+  onChar=ch=>tryC(ch.toLowerCase());
+}
+
+/* ================= yes/no ================= */
+function vYN(){
+  const it=BYID.yn;
+  const qs=shuffle([...shuffle(BOTTOM).slice(0,6).map(c=>{const t=Math.random()<.5,f=t?FING[c]:shuffle(FINGERS8.filter(x=>x!==FING[c]))[0];return [`${c.toUpperCase()} үсгийг ${FN[f].toLowerCase()} хуруугаар дарна.`,t,`${c.toUpperCase()} — ${FN[FING[c]].toLowerCase()} хуруу.`]}),...shuffle(TIPS).slice(0,4)]);
+  let i=0,score=0,lock=false;
+  app.innerHTML=`${head(it,'Өгүүлбэр бүрийг уншаад үнэн бол «Тийм», худал бол «Үгүй» гэж хариул.')}
+  <div class="card" style="max-width:760px;margin:auto"><div class="row" style="justify-content:space-between"><span class="tag" id="qn"></span><span class="pill">Оноо <span id="qs">0</span></span></div>
+  <div class="yn" id="qt"></div><div class="row" style="justify-content:center"><button class="btn" id="y" style="--ac:#34d399;min-width:140px">👍 Тийм</button><button class="btn" id="n" style="--ac:#fb7185;min-width:140px">👎 Үгүй</button></div><div id="fb"></div>
+  <div class="prog" style="margin-top:16px"><i id="pg"></i></div></div>`;
+  const show=()=>{$('#qn').textContent=`${i+1}/${qs.length}`;$('#qt').textContent=qs[i][0];$('#fb').innerHTML='';$('#pg').style.width=i/qs.length*100+'%';lock=false};
+  const ans=v=>{if(lock)return;lock=true;const [,t,ex]=qs[i],ok=v===t;if(ok)score++;$('#qs').textContent=score;
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✅ Зөв!':'❌ Буруу.'} ${esc(ex)}</div>`;
+    setTimeout(()=>{if(!$('#qt'))return;i++;if(i<qs.length)show();else{const st=score>=10?3:score>=8?2:1;record('yn',{stars:st,score});showResult('Дууслаа!',st,[`Зөв хариулт: <b>${score}/${qs.length}</b>`],vYN,nextOf('yn'))}},ok?900:1900)};
+  $('#y').onclick=()=>ans(true);$('#n').onclick=()=>ans(false);show();
+}
+
+/* ================= typing trainer ================= */
+function trainer(it,opts={}){
+  const test=opts.test;
+  let text=it.text;if(test)text=shuffle(TESTWORDS).concat(shuffle(TESTWORDS)).join(' ');
+  const chars=[...text];let pos=0,errs=0,start=0,errMap={},wrongHere=false,timer=null,left=60,over=false;
+  app.innerHTML=`${head(it,test?'60 секундын дотор аль болох олон тэмдэгтийг зөв бичээрэй. Эхний товчлуурыг дармагц цаг эхэлнэ.':'Гараа үндсэн байрлалд тавиад, шар тэмдэглэгээтэй үсгийг бичээрэй. Буруу дарвал зөв үсгийг дахин дарна. Аль хуруугаар дарахыг гарын зураг харуулна.')}
+  <div class="tr-top"><div class="pill"><small>Хурд</small><span id="cpm">0</span> тэмд/мин</div><div class="pill"><small>Нарийвчлал</small><span id="acc">100</span>%</div><div class="pill"><small>Алдаа</small><span id="err">0</span></div>${test?'<div class="pill"><small>Хугацаа</small><span id="left">60</span> сек</div>':''}</div>
+  <div class="prog" style="margin-bottom:12px"><i id="pg"></i></div>
+  <div class="text" id="tx">${chars.map(c=>`<span>${c===' '?'&nbsp;':esc(c)}</span>`).join('')}</div>
+  <p class="hint" id="info"></p><div id="kbx">${kbHTML()}${handsHTML()}</div>`;
+  const root=$('#kbx'),sp=[...$('#tx').children];
+  if(test)$('#tx').style.cssText+='max-height:200px;overflow:hidden';
+  const stats=()=>{const min=start?Math.max((Date.now()-start)/60000,5/60):1;const cpm=start?Math.round(pos/min):0;const acc=pos+errs?Math.round(pos/(pos+errs)*100):100;return {cpm,acc}};
+  const draw=()=>{sp.forEach(s=>s.classList.remove('c'));if(sp[pos]){sp[pos].classList.add('c');if(test){const tx=$('#tx');tx.scrollTop=sp[pos].offsetTop-tx.offsetTop-60}}
+    const n=chars[pos];lightKey(root,n??null);const f=n&&FING[n.toLowerCase()];$('#info').innerHTML=n?`${n===' '?'Зай авах':esc(n.toUpperCase())} — <span style="color:var(--${f})">${FN[f]||''}</span> хуруу`:'';
+    const s=stats();$('#cpm').textContent=s.cpm;$('#acc').textContent=s.acc;$('#err').textContent=errs;if(!test)$('#pg').style.width=pos/chars.length*100+'%'};
+  const finish=()=>{if(over)return;over=true;onChar=null;clearInterval(timer);
+    const {cpm,acc}=stats();const st=test?(cpm>=60&&acc>=90?3:cpm>=35&&acc>=80?2:1):(acc>=95?3:acc>=85?2:1);
+    record(it.id,{stars:st,acc,cpm},errMap);
+    showResult(st===3?'Гайхалтай!':st===2?'Сайн байна!':'Дуусгалаа!',st,[`Хурд: <b>${cpm}</b> тэмдэгт/минут`,`Нарийвчлал: <b>${acc}%</b> · Алдаа: <b>${errs}</b>`,st<3?(test?'3 од: 60+ тэмд/мин, 90%+ нарийвчлал':'3 од: 95%-иас дээш нарийвчлал'):'Бүх одыг цуглууллаа!'],()=>trainer(it,opts),nextOf(it.id))};
+  onChar=ch=>{if(over)return;
+    if(!start){start=Date.now();if(test)timer=setInterval(()=>{left--;$('#left').textContent=left;$('#pg').style.width=(60-left)/60*100+'%';if(left<=0)finish()},1000)}
+    const want=chars[pos];
+    if(ch===want){if(!wrongHere)sp[pos].classList.add('d');pos++;wrongHere=false;flashKey(root,ch,true);if(pos>=chars.length)return finish()}
+    else{errs++;wrongHere=true;sp[pos].classList.add('e');const w=want.toLowerCase();errMap[w]=(errMap[w]||0)+1;flashKey(root,ch,false);const t=$('#tx');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
+    draw()};
+  bindKbClicks(root);draw();cleanup=()=>clearInterval(timer);
+}
+
+/* ================= quiz ================= */
+function vQuiz(){
+  const it=BYID.quiz,qs=shuffle(BOTTOM);let i=0,score=0,lock=false;
+  app.innerHTML=`${head(it,'Үсгийг аль хуруугаар дарах вэ? Гарын зураг дээрх зөв хурууг дар. Энд хуруун дээр үсэг харагдахгүй, санаж байгаа эсэхээ шалга!')}
+  <div class="card" style="text-align:center"><div class="row" style="justify-content:center"><span class="tag" id="qn">1/10</span><span class="pill">Оноо <span id="qs">0</span></span></div><div class="big" id="ql" style="margin-top:14px"></div>
+  <div id="qh">${handsHTML(true)}</div><p class="hint" id="qf"></p></div>`;
+  const qh=$('#qh');
+  const show=()=>{$('#ql').textContent=qs[i].toUpperCase();$('#qn').textContent=`${i+1}/10`;$('#qf').textContent='';lightFingers(qh,[]);lock=false};
+  qh.querySelectorAll('.f').forEach(f=>f.addEventListener('click',()=>{if(lock)return;lock=true;
+    const want=FING[qs[i]],got=f.dataset.f;lightFingers(qh,[want]);
+    if(got===want){score++;$('#qf').innerHTML=`<span style="color:var(--ok)">✅ Зөв!</span> ${FN[want]} хуруу`}
+    else $('#qf').innerHTML=`<span style="color:var(--bad)">❌ Буруу.</span> ${esc(qs[i].toUpperCase())} — ${FN[want]} хуруу`;
+    $('#qs').textContent=score;
+    setTimeout(()=>{if(!$('#ql'))return;i++;if(i<qs.length)show();else{const st=score>=10?3:score>=8?2:1;record('quiz',{stars:st,score});showResult('Тоглоом дууслаа',st,[`Зөв хариулт: <b>${score}/10</b>`],vQuiz,nextOf('quiz'))}},got===want?700:1500)}));
+  show();
+}
+
+/* ================= rain ================= */
+function vRain(){
+  const it=BYID.rain;
+  app.innerHTML=`${head(it,'Доод эгнээний үсгүүд бороо шиг унана. Газарт хүрэхээс нь өмнө тэр үсгийг бичээрэй. 60 секунд, 5 амь.')}
+  <div class="tr-top"><div class="pill"><small>Оноо</small><span id="rs">0</span></div><div class="pill"><small>Амь</small><span id="rl">❤️❤️❤️❤️❤️</span></div><div class="pill"><small>Хугацаа</small><span id="rt">60</span> сек</div><button class="btn" id="rgo">▶ Эхлэх</button></div>
+  <div class="field" id="fld"><div class="ground"></div></div><div id="kbx" style="margin-top:12px">${kbHTML({focus:true})}</div>`;
+  const fld=$('#fld'),root=$('#kbx');let drops=[],score=0,lives=5,t0=0,last=0,spawnAt=0,raf=0,run=false;
+  const hearts=()=>{$('#rl').textContent='❤️'.repeat(lives)||'—'};
+  const end=()=>{run=false;cancelAnimationFrame(raf);onChar=null;drops.forEach(d=>d.el.remove());drops=[];
+    const st=score>=40?3:score>=25?2:1;record('rain',{stars:st,score});showResult('Бороо зогслоо',st,[`Оноо: <b>${score}</b>`,st<3?'3 од: 40+ оноо':'Борооны баатар!'],vRain,nextOf('rain'))};
+  const loop=ts=>{if(!run)return;const el=(ts-t0)/1000,dt=last?(ts-last)/1000:0;last=ts;
+    $('#rt').textContent=Math.max(0,60-el|0);if(el>=60)return end();
+    if(ts>=spawnAt){const ch=BOTTOM[Math.random()*10|0],d=document.createElement('div');d.className='drop';d.textContent=ch.toUpperCase();d.style.setProperty('--fc',`var(--${FING[ch]})`);d.style.left=(8+Math.random()*84)+'%';fld.appendChild(d);drops.push({el:d,ch,y:-50});spawnAt=ts+Math.max(420,1150-el*12)}
+    const H=fld.clientHeight,v=45+el*2.2;
+    for(const d of [...drops]){d.y+=v*dt;d.el.style.transform=`translateY(${d.y}px)`;if(d.y>H-58){d.el.remove();drops=drops.filter(x=>x!==d);lives--;hearts();if(lives<=0)return end()}}
+    raf=requestAnimationFrame(loop)};
+  $('#rgo').onclick=()=>{if(run)return;drops.forEach(d=>d.el.remove());drops=[];score=0;lives=5;$('#rs').textContent=0;hearts();run=true;t0=performance.now();last=0;spawnAt=0;
+    onChar=ch=>{const lc=ch.toLowerCase();const hit=drops.filter(d=>d.ch===lc).sort((a,b)=>b.y-a.y)[0];flashKey(root,lc,!!hit);
+      if(hit){drops=drops.filter(x=>x!==hit);hit.el.classList.add('pop');setTimeout(()=>hit.el.remove(),200);score++;$('#rs').textContent=score}};
+    $('#rgo').blur();raf=requestAnimationFrame(loop)};
+  bindKbClicks(root);cleanup=()=>{run=false;cancelAnimationFrame(raf)};
+}
+
+/* ================= teacher ================= */
+let tAll=[],tCls='',tUnsub=null,tRows=[];
+function vTeacher(){
+  if(!isOwner){app.innerHTML='<div class="card"><h2>Багшийн хэсэг</h2><p class="mut">Энэ хэсгийг зөвхөн хуудсыг үүсгэсэн багш харна.</p></div>';return}
+  if(!db){app.innerHTML='<div class="card"><h2>Багшийн хэсэг</h2><p class="mut">Өгөгдлийн сан холбогдоогүй байна. Claude-д нэвтэрсэн эсэхээ шалгаад хуудсыг дахин нээнэ үү.</p></div>';return}
+  app.innerHTML='<span class="eyebrow"><b></b>Багшийн самбар</span><h1 class="glow">Ангийн ахиц</h1><p class="mut" id="tload">Сурагчдын мэдээллийг ачаалж байна…</p><div id="tv"></div>';
+  if(!tUnsub){const to=setTimeout(()=>{const l=$('#tload');if(l)l.textContent='Ачаалахад удаж байна. Интернэт холболтоо шалгана уу.'},10000);
+    tUnsub=db.collection('progress').onSnapshot(s=>{clearTimeout(to);tAll=s.docs.map(d=>d.data()).filter(d=>d&&d.name);if(location.hash==='#teacher')drawTeacher()},()=>{clearTimeout(to);const l=$('#tload');if(l)l.textContent='Мэдээлэл уншиж чадсангүй.'})}
+  else drawTeacher();
+}
+function drawTeacher(){
+  const l=$('#tload');if(l)l.remove();const tv=$('#tv');if(!tv)return;
+  const classes=[...new Set(tAll.map(s=>s.cls))].sort();if(tCls&&!classes.includes(tCls))tCls='';
+  const list=tAll.filter(s=>!tCls||s.cls===tCls).sort((a,b)=>String(a.cls).localeCompare(b.cls)||String(a.name).localeCompare(b.name));
+  const row=s=>{const ex=s.ex||{},ty=Object.entries(ex).filter(([k])=>['type','test'].includes(BYID[k]?.kind));
+    return {done:ITEMS.filter(i=>ex[i.id]).length,acc:ty.length?Math.round(ty.reduce((a,[,v])=>a+(+v.acc||0),0)/ty.length):null,cpm:+ex.test?.cpm||Math.max(0,...ty.map(([,v])=>+v.cpm||0)),xp:xpOf({ex})}};
+  tRows=list.map(s=>({s,...row(s)}));const R=tRows;
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+  const errs={};list.forEach(s=>Object.entries(s.err||{}).forEach(([k,v])=>{if(BOTTOM.includes(k))errs[k]=(errs[k]||0)+(+v||0)}));
+  const mx=Math.max(1,...Object.values(errs));const worst=Object.entries(errs).sort((a,b)=>b[1]-a[1])[0];
+  tv.innerHTML=`<div class="chips" style="margin:8px 0"><button class="cchip${tCls?'':' on'}" data-c="">Бүх анги (${tAll.length})</button>${classes.map(c=>`<button class="cchip${c===tCls?' on':''}" data-c="${esc(c)}">${esc(c)} (${tAll.filter(s=>s.cls===c).length})</button>`).join('')}</div>
+  ${!list.length?'<div class="card"><p>Одоогоор сурагч бүртгэгдээгүй байна. Сурагчид анги, нэр, нууц тоогоо оруулаад дасгал хийхэд энд гарч ирнэ.</p></div>':`
+  <div class="kpis"><div class="kpi hl">Дундаж гүйцэтгэл<b>${avg(R.map(r=>r.done/ITEMS.length*100))}%</b></div><div class="kpi">Сурагч<b>${list.length}</b></div><div class="kpi">Дундаж нарийвчлал<b>${avg(R.filter(r=>r.acc!=null).map(r=>r.acc))}%</b></div><div class="kpi">Дундаж хурд<b>${avg(R.filter(r=>r.cpm).map(r=>r.cpm))}</b><span class="note">тэмдэгт/минут</span></div></div>
+  <div class="grid2"><div class="card"><h3>Алхам бүрийг дуусгасан сурагчид</h3><div class="bars">${ITEMS.map(it=>{const n=list.filter(s=>s.ex?.[it.id]).length;return `<div><span>${it.ic} ${esc(it.name)}</span><span class="t"><i style="width:${n/list.length*100}%"></i></span><span>${n}/${list.length}</span></div>`}).join('')}</div></div>
+  <div class="card"><h3>${worst?`Хамгийн их алддаг үсэг: ${esc(worst[0].toUpperCase())}`:'Алдаатай үсэг'}</h3><p class="note">Доод эгнээний үсэг бүр дээр гарсан нийт алдаа. Улаан байх тусам анхаарах хэрэгтэй.</p>
+  <div class="heat">${BOTTOM.map(k=>{const v=errs[k]||0,a=v/mx;return `<div style="background:color-mix(in srgb,#fb7185 ${Math.round(a*85)}%,#0b1a3a);color:${a>.5?'#031022':'#e6f1ff'}">${k.toUpperCase()}<small>${v}</small></div>`}).join('')}</div></div></div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Сурагчид</h3><button class="btn ghost" id="tcsv">📋 Хүснэгт хуулах</button></div>
+  <table class="stack"><thead><tr><th>Сурагч</th><th>Анги</th><th>Алхмууд</th><th>Гүйцэтгэл</th><th>Нарийвчлал</th><th>Хурд</th><th>XP</th><th>Сүүлд</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr data-i="${i}" tabindex="0"><td><b>${esc(r.s.name)}</b></td><td>${esc(r.s.cls)}</td><td><span class="minis">${ITEMS.map(it=>`<i class="s${+r.s.ex?.[it.id]?.stars||0}" title="${esc(it.name)}"></i>`).join('')}</span></td><td>${r.done}/${ITEMS.length}</td><td>${r.acc==null?'—':r.acc+'%'}</td><td>${r.cpm||'—'}</td><td>${r.xp}</td><td>${fmtDate(+r.s.updated)}</td></tr>`).join('')}
+  </tbody></table><p class="note">Мөр дээр дарж сурагчийн дэлгэрэнгүйг харна. Дөрвөлжин бүр нэг алхам: саарал — хийгээгүй, шар — 1–2 од, ногоон — 3 од.</p></div>`}`;
+  tv.querySelectorAll('.cchip').forEach(b=>b.onclick=()=>{tCls=b.dataset.c;drawTeacher()});
+  tv.querySelectorAll('tbody tr').forEach(tr=>{const o=()=>drawer(tRows[+tr.dataset.i].s);tr.onclick=o;tr.onkeydown=e=>{if(e.key==='Enter')o()}});
+  const cb=$('#tcsv');if(cb)cb.onclick=async()=>{const lines=[['Сурагч','Анги','Алхам','Нарийвчлал','Хурд','XP',...ITEMS.map(i=>i.name)].join('\t'),...R.map(r=>[r.s.name,r.s.cls,r.done,r.acc??'',r.cpm||'',r.xp,...ITEMS.map(i=>r.s.ex?.[i.id]?.stars||0)].join('\t'))].join('\n');
+    try{await navigator.clipboard.writeText(lines);cb.textContent='✅ Хуулсан! Excel-д буулгана уу'}catch(e){cb.textContent='Хуулж чадсангүй'}};
+}
+function drawer(s){
+  const ex=s.ex||{},weak=Object.entries(s.err||{}).filter(([k])=>BOTTOM.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('#mbody').innerHTML=`<h2 style="text-align:start">${esc(s.name)} <span class="mut sm">${esc(s.cls)}</span></h2>
+  <table style="text-align:start"><thead><tr><th>Алхам</th><th>Од</th><th>Үр дүн</th><th>Удаа</th></tr></thead><tbody>${ITEMS.map(it=>{const r=ex[it.id];return `<tr><td>${it.ic} ${esc(it.name)}</td><td>${stars(+r?.stars||0)}</td><td class="sm">${r?(it.kind==='type'||it.kind==='test'?`${+r.acc||0}% · ${+r.cpm||0}`:it.kind==='lesson'?'✓':(+r.score||0)+' оноо'):'—'}</td><td>${r?+r.tries||1:''}</td></tr>`}).join('')}</tbody></table>
+  ${weak.length?`<p style="margin-top:12px;text-align:start"><b>Их алддаг үсэг:</b> ${weak.map(([k,v])=>`${esc(k.toUpperCase())} (${+v||0})`).join(', ')}</p>`:''}
+  <button class="btn" id="dclose" style="margin-top:12px">Хаах</button>`;
+  $('#modal').hidden=false;$('#dclose').onclick=()=>{$('#modal').hidden=true};$('#dclose').focus();
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&location.hash==='#teacher')$('#modal').hidden=true});
+
+/* ================= router ================= */
+function route(){
+  if(cleanup){cleanup();cleanup=null}onChar=null;$('#modal').hidden=true;
+  const r=(location.hash||'#home').slice(1);
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(a.dataset.r==='lesson'&&r!=='home'&&r!=='test'&&r!=='teacher')));
+  renderWho();window.scrollTo(0,0);
+  if(r==='teacher')return vTeacher();
+  if(!me())return vLogin();
+  const V={lesson:vLesson,match:vMatch,order:vOrder,yn:vYN,quiz:vQuiz,rain:vRain};
+  if(V[r])return V[r]();
+  if(r==='test')return trainer(BYID.test,{test:true});
+  if(r.startsWith('ex-')&&BYID[r.slice(3)]?.kind==='type')return trainer(BYID[r.slice(3)]);
+  vHome();
+}
+addEventListener('hashchange',route);
+route();
+
+/* ================= capabilities ================= */
+(async()=>{
+  try{const usr=await window.claude?.use?.('user');isOwner=(await usr?.isOwner())??false}catch(e){}
+  $('#tlink').hidden=!isOwner;
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(db){const p=me();if(p){try{const s=await db.doc('progress/'+p.id).get();if(s.exists){store.students[p.id]=merge(p,s.data());saveLocal()}}catch(e){}push()}
+    if(location.hash==='#teacher'||location.hash==='#home'||!location.hash)route();else renderWho()}
+  else if(location.hash==='#teacher')route();
+})();
+}
+</script>
+</body>
+</html>
